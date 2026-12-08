@@ -1,6 +1,6 @@
 {
   "name": "@miorin/dsh-preset-switch",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "description": "Switches a session's Agent preset while it is idle, warning only when the new mode removes or disables plugins.",
   "type": "module",

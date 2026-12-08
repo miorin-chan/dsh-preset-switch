@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.2
 
 - Localize the `/preset-switch` description, argument hint, usage, and results in eight languages.
   The command follows the saved language preference, with English as the fallback.
@@ -12,6 +12,8 @@
   with the shared `@deepseek-ai/dsh-client-ui-primitives` components: the confirmation leads with the warning icon
   and closes from a header button, impact items are capsule `Tag`s, the chevron uses the host's 1px-stroke arrow,
   and the menu paints the native translucent surface.
+- Ignore nested config list items in the preset composition parser when comparing declarations.
+- Add localized short plugin detail pages (`docs/DETAIL*.md`) with replay screenshots.
 
 ## 0.1.0
 
