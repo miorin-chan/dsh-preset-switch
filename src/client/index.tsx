@@ -110,6 +110,7 @@ const BUILTIN_TEXT_KEYS: Readonly<Partial<Record<string, readonly [nameKey: stri
   ptc: ['presetPtcName', 'presetPtcDescription'],
   minimal: ['presetMinimalName', 'presetMinimalDescription'],
   cordis: ['presetCordisName', 'presetCordisDescription'],
+  chat: ['presetChatName', 'presetChatDescription'],
 }
 
 /** Visible text this module renders itself; plugin-meta text lives in locale/*.json. */

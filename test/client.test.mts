@@ -465,3 +465,32 @@ test('renders nothing when the preset projection is null', () => {
     'a null projection records no preset, so the header entry stays hidden',
   )
 })
+
+test('resolves built-in chat preset name and description from settings.agentPreset', (t) => {
+  const { ctx, slots } = fakeContext()
+  ctx.locale.bind = ns => (
+    ns === 'settings.agentPreset'
+      ? key => ({
+          presetChatName: 'Chat mode',
+          presetChatDescription: 'Lightweight conversation without tools.',
+        }[key] ?? key)
+      : key => key
+  )
+  plugin.apply(ctx)
+  const state = [true, { status: 'ready', presets: [{ id: 'standard' }, { id: 'chat' }] }]
+  let nextState = 0
+  t.mock.method(reactStub, 'useState', initial => {
+    const index = nextState++
+    if (index >= state.length) return [initial, () => undefined]
+    return [state[index], () => undefined]
+  })
+  const tree = slots[0].component({ sessionId: 'session-1', t: key => key, useProjection: () => 'standard' })
+  const menu = tree.children.find(child => child?.type === primitivesStub.Menu)
+  const items = menu.children.flat().filter(child => child?.type === primitivesStub.MenuItemButton)
+  assert.deepEqual(items.map(item => item.props.key), ['chat'])
+  const [content] = items[0].children
+  assert.deepEqual(content.children.map(node => node.children[0]), [
+    'Chat mode',
+    'Lightweight conversation without tools.',
+  ])
+})
